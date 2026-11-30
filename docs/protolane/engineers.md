@@ -10,7 +10,8 @@ The rows match `git diff --stat` of this adopt and of the component library it a
 | --- | --- | --- |
 | `.claude/launch.json` | added | Nothing: read or run only by designer commands and the kit's checks. |
 | `.claude/settings.json` | added | Claude offers the protolane plugin when you trust the folder; its hooks do nothing off `design/` branches. The kit's earlier edit hook and permission rules are removed. |
-| `.github/workflows/protolane.yml` | added | Every pull request: quarantine and production-bundle can block; design-system and ledger only warn, on the files you changed, off `design/` branches. |
+| `.github/workflows/protolane.yml` | changed | Every pull request: quarantine and production-bundle can block; design-system and ledger only warn, on the files you changed, off `design/` branches. |
+| `.gitignore` | changed | Changed for the proposed library or its Storybook; review the diff in this pull request. |
 | `.storybook/main.ts` | added | Nothing in the app: only Storybook reads it. |
 | `.storybook/preview-head.html` | added | Nothing in the app: only Storybook reads it. |
 | `.storybook/preview.css` | added | Nothing in the app: only Storybook reads it. |
@@ -18,16 +19,14 @@ The rows match `git diff --stat` of this adopt and of the component library it a
 | `design-system/baseline.json` | added | Nothing: read or run only by designer commands and the kit's checks. |
 | `design-system/deprecated.json` | added | Nothing: read or run only by designer commands and the kit's checks. |
 | `design-system/RULES.md` | added | Nothing: read or run only by designer commands and the kit's checks. |
+| `Dockerfile` | changed | Changed for the proposed library or its Storybook; review the diff in this pull request. |
 | `docs/protolane/cheat-sheet.md` | added | Nothing: guides and the designer rules. |
 | `docs/protolane/designer-lane.md` | added | Nothing: guides and the designer rules. |
-| `docs/protolane/engineers.md` | added | Nothing: guides and the designer rules. |
+| `docs/protolane/engineers.md` | changed | Nothing: guides and the designer rules. |
 | `docs/protolane/first-hour.md` | added | Nothing: guides and the designer rules. |
-| `.gitignore` | changed | Ignores Storybook's build output and logs. |
-| `Dockerfile` | changed | The web stage also copies `pnpm-workspace.yaml` (without it the install fails on esbuild's unapproved script) and `prototype/` (`vite.config.ts` imports it). |
-| `package.json` | changed | Storybook's dev dependencies and scripts; `msw` (dev) for fakes; `zod` for the schemas fakes are typed against. |
-| `pnpm-lock.yaml` | changed | The packages above. |
-| `pnpm-workspace.yaml` | added | Keeps esbuild's install script switched off, which pnpm 11 requires a decision on. |
-| `vite.config.ts` | changed | Loads prototype mode; see **Build config** below. |
+| `package.json` | changed | Storybook's dev dependencies and scripts, for the proposed library; review the diff in this pull request. |
+| `pnpm-lock.yaml` | changed | Storybook's dev dependencies and scripts, for the proposed library; review the diff in this pull request. |
+| `pnpm-workspace.yaml` | added | Changed for the proposed library or its Storybook; review the diff in this pull request. |
 | `protolane.config.json` | added | Nothing: read or run only by designer commands and the kit's checks. |
 | `prototype/Badge.tsx` | added | Nothing: loaded only on `design/` branches (dev server and previews), never in a production build. |
 | `prototype/env.d.ts` | added | Nothing: loaded only on `design/` branches (dev server and previews), never in a production build. |
@@ -91,6 +90,7 @@ The rows match `git diff --stat` of this adopt and of the component library it a
 | `src/components/ui/ToggleChip.tsx` | added | Nothing until a screen imports it: the component library and tokens built from the app, which no screen uses yet. |
 | `src/components/ui/tokens.css` | added | Nothing until a screen imports it: the component library and tokens built from the app, which no screen uses yet. |
 | `src/lib/variant.ts` | added | Nothing unless a screen imports it (designers' variants). |
+| `vite.config.ts` | changed | Changed for the proposed library or its Storybook; review the diff in this pull request. |
 
 **Build config**: `vite.config.ts`: import `prototype` from `./prototype/vite.ts` and add `...prototype({ command, env })` to `plugins`, made by the adopt skill after these rows; it is the only change to the app's build config and does nothing off `design/` branches.
 
