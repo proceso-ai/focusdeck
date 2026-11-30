@@ -64,3 +64,6 @@ focusdeck-svc.tar.gz
 .env.*
 !.env.example
 
+# Storybook build output and logs
+*storybook.log
+storybook-static

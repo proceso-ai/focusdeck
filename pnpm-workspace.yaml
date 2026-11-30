@@ -1,0 +1,4 @@
+allowBuilds:
+  # Storybook brings esbuild in. Its install script only double-checks the binary that
+  # its per-platform package already ships, so it stays switched off.
+  esbuild: false
