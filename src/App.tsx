@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Calendar, Clock, Flame, LayoutDashboard, ListTodo, Menu, X } from 'lucide-react'
+import { Calendar, Clock, Flame, LayoutDashboard, ListTodo, Menu, Repeat, X } from 'lucide-react'
 import { useUIStore } from './stores/uiStore'
 import { useTimerStore, useTimerRemaining } from './stores/timerStore'
 import { useAppStore } from './stores/appStore'
@@ -23,6 +23,7 @@ import './styles/app.css'
 
 const NAV_ITEMS = [
   { id: 'tasks' as const, labelKey: 'nav.tasks' as MessageKey, icon: ListTodo },
+  { id: 'habits' as const, labelKey: 'nav.habits' as MessageKey, icon: Repeat },
   { id: 'schedule' as const, labelKey: 'nav.schedule' as MessageKey, icon: Calendar },
   { id: 'timer' as const, labelKey: 'nav.timer' as MessageKey, icon: Clock },
   { id: 'overview' as const, labelKey: 'nav.overview' as MessageKey, icon: LayoutDashboard },

@@ -1,0 +1,16 @@
+{
+  "label": "v2 inline",
+  "date": "2026-11-30T08:25:36.397Z",
+  "tag": "checkpoint/habits/2026-11-30-08-25-36-v2-inline",
+  "screens": [
+    {
+      "path": "/?view=habits",
+      "file": "1-view-habits.png"
+    },
+    {
+      "path": "/?view=habits&variant=c",
+      "click": "tbody tr",
+      "file": "2-view-habits-variant-c-open.png"
+    }
+  ]
+}

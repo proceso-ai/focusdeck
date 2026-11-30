@@ -1,0 +1,23 @@
+.ui-progress {
+  height: var(--height-progress);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--radius-track);
+  background: var(--surface-2);
+}
+
+.ui-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.25s var(--ease-out);
+}
+
+.ui-progress--gradient {
+  height: var(--height-progress-lg);
+}
+
+.ui-progress--gradient .ui-progress__fill {
+  min-width: var(--space-4);
+  background: linear-gradient(to right, var(--accent-light), var(--accent));
+}

@@ -5,11 +5,13 @@
 FROM node:22-bookworm-slim AS web
 WORKDIR /web
 RUN npm i -g pnpm@10
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts index.html ./
 COPY public ./public
 COPY src ./src
+# vite.config.ts imports prototype/vite.ts; prototype mode itself stays off in this build.
+COPY prototype ./prototype
 # 留空即同源：容器里前端和 /api 是同一个 origin，用户不必在设置里填服务器地址。
 # 前后端分开部署时用 --build-arg VITE_API_BASE=https://api.example.com 覆盖。
 ARG VITE_API_BASE=""

@@ -1,0 +1,49 @@
+.ui-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  font-weight: 700;
+}
+
+.ui-badge--count {
+  justify-content: center;
+  min-width: var(--height-badge);
+  height: var(--height-badge);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-xs);
+  font-size: var(--font-xs);
+}
+
+.ui-badge--tag {
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-2xs);
+}
+
+.ui-badge--status {
+  min-height: var(--height-control-compact);
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-xs);
+}
+
+.ui-badge--neutral {
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+.ui-badge--muted {
+  color: var(--text-dim);
+  background: var(--surface-2);
+}
+
+.ui-badge--accent {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.ui-badge--danger {
+  color: var(--danger-dark);
+  background: var(--danger-dim);
+}

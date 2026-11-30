@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 export type Priority = 'p1' | 'p2' | 'p3' | 'p4'
 
 export interface SyncMeta {
@@ -98,7 +100,27 @@ export interface LayoutState {
   dayEndHour: number
 }
 
-export type ViewMode = 'overview' | 'tasks' | 'schedule' | 'timer'
+export type ViewMode = 'overview' | 'tasks' | 'habits' | 'schedule' | 'timer'
+
+// Proposed contract: GET /api/habits (faked in prototype mode until the server has it).
+export const habitDaySchema = z.object({
+  date: z.string(), // yyyy-MM-dd
+  outcome: z.enum(['done', 'missed', 'open', 'off', 'paused']),
+})
+
+export const habitSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  scheduledDays: z.array(z.number().int().min(0).max(6)), // 0 = Monday
+  currentStreak: z.number().int().min(0), // scheduled days done in a row
+  status: z.enum(['on_track', 'due_today', 'missed', 'paused']),
+  lastDays: z.array(habitDaySchema), // 14 days, oldest first, ending today
+})
+
+export const habitListSchema = z.array(habitSchema)
+
+export type HabitDay = z.infer<typeof habitDaySchema>
+export type Habit = z.infer<typeof habitSchema>
 
 export type PomodoroTheme = {
   focus: string

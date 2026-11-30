@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "protolane": {
+      "source": {
+        "source": "github",
+        "repo": "proceso-ai/protolane"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "protolane@protolane": true
+  }
+}
