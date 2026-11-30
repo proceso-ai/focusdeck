@@ -1,0 +1,232 @@
+.workspace.view-habits {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  overflow: auto;
+}
+
+/* Table */
+.habit-table-scroll {
+  overflow-x: auto;
+}
+
+.habit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-sm);
+  text-align: left;
+}
+
+.habit-table th,
+.habit-table td {
+  padding: var(--space-12);
+  border-bottom: var(--border-width) dashed var(--divider-dashed);
+}
+
+.habit-table thead th {
+  color: var(--text-muted);
+  background: var(--surface-2);
+  font-size: var(--font-caption);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.habit-table td {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.habit-table tbody tr {
+  cursor: pointer;
+}
+
+.habit-table tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+.habit-table tbody tr.selected {
+  background: var(--accent-dim);
+}
+
+.habit-name {
+  min-height: var(--height-control);
+  padding: 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+.habit-name:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: var(--focus-ring-width);
+}
+
+/* Error */
+.habit-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.habit-error > .ui-empty {
+  align-self: stretch;
+}
+
+/* Option A: drawer */
+.habit-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  justify-content: flex-end;
+  background: var(--color-scrim-drawer-light);
+}
+
+.habit-drawer-backdrop .habit-drawer {
+  width: min(var(--size-rail), 100%);
+  height: 100%;
+  overflow: auto;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Option B: modal */
+.habit-modal-schedule {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+/* Option C: inline row */
+.habit-table tbody tr.habit-expanded {
+  cursor: auto;
+  background: transparent;
+}
+
+.habit-table tbody tr.habit-expanded > td {
+  padding: var(--space-20) var(--space-12);
+  color: var(--text-main);
+  white-space: normal;
+}
+
+.habit-expanded .habit-detail-body {
+  max-width: var(--width-dialog);
+}
+
+/* What an opened habit shows */
+.habit-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.habit-detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.habit-detail-label {
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+  font-weight: 600;
+}
+
+.habit-detail-streak {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+}
+
+.habit-detail-count {
+  margin: var(--space-4) 0 var(--space-12);
+  font-size: var(--font-sm);
+}
+
+.habit-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habit-days .habit-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.habit-day-name,
+.habit-day-number {
+  color: var(--text-muted);
+  font-size: var(--font-2xs);
+}
+
+.habit-day-mark {
+  display: inline-flex;
+  width: var(--height-control-compact);
+  height: var(--height-control-compact);
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+.habit-day.done .habit-day-mark {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.habit-day.missed .habit-day-mark,
+.ui-badge.habit-status-amber {
+  color: var(--focus-darker);
+  background: var(--focus-dim);
+}
+
+.habit-day.open .habit-day-mark {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: var(--surface-1);
+}
+
+.habit-day.off .habit-day-mark {
+  color: var(--text-dim);
+  background: transparent;
+}
+
+.habit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.habit-legend .habit-day {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.habit-legend .habit-day-mark {
+  width: var(--height-chip-sm);
+  height: var(--height-chip-sm);
+}
+
+.habit-visually-hidden {
+  position: absolute;
+  width: var(--space-1);
+  height: var(--space-1);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

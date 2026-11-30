@@ -1,0 +1,16 @@
+{
+  "label": "v1 drawer",
+  "date": "2026-11-30T08:25:16.942Z",
+  "tag": "checkpoint/habits/2026-11-30-08-25-16-v1-drawer",
+  "screens": [
+    {
+      "path": "/?view=habits",
+      "file": "1-view-habits.png"
+    },
+    {
+      "path": "/?view=habits&variant=a",
+      "click": "tbody tr",
+      "file": "2-view-habits-variant-a-open.png"
+    }
+  ]
+}

@@ -4,6 +4,38 @@
  * 占位符统一写 `{name}`。
  */
 export const zh = {
+  // ── 习惯 ──────────────────────────────────────────────
+  'nav.habits': '习惯',
+  'habits.title': '习惯',
+  'habits.subtitle': '每个习惯的频率、连续次数和当前状态',
+  'habits.column.name': '名称',
+  'habits.column.schedule': '频率',
+  'habits.column.streak': '当前连续',
+  'habits.column.status': '状态',
+  'habits.schedule.daily': '每天',
+  'habits.schedule.weekdays': '工作日',
+  'habits.streak.none': '暂无连续',
+  'habits.streak.one': '连续 1 次',
+  'habits.streak.many': '连续 {count} 次',
+  'habits.status.onTrack': '进展顺利',
+  'habits.status.dueToday': '今天待完成',
+  'habits.status.missed': '上次错过',
+  'habits.status.paused': '已暂停',
+  'habits.detail.lastDays': '最近 14 天',
+  'habits.detail.count': '计划 {total} 天，完成 {done} 天',
+  'habits.day.done': '已完成',
+  'habits.day.missed': '错过',
+  'habits.day.open': '待完成',
+  'habits.day.off': '未安排',
+  'habits.day.paused': '已暂停',
+  'habits.day.aria': '{date}：{outcome}',
+  'habits.loading': '正在加载习惯…',
+  'habits.empty.title': '还没有习惯',
+  'habits.empty.hint': '添加习惯后，频率和连续次数会显示在这里',
+  'habits.error.title': '习惯加载失败',
+  'habits.error.hint': '请检查网络后重试',
+  'habits.error.retry': '重试',
+
   // ── 通用 ──────────────────────────────────────────────
   'common.all': '全部',
   'common.cancel': '取消',

@@ -1,4 +1,17 @@
 {
   "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
-  "fakes": []
+  "fakes": [
+    {
+      "feature": "habits",
+      "kind": "stand-in",
+      "file": "prototype/fakes/habits/habits.ts",
+      "standsInFor": "GET /api/habits",
+      "why": "Habits have no table or API yet.",
+      "contract": "Habit[] { id: string; name: string; scheduledDays: (0-6, 0 = Monday)[]; currentStreak: integer; status: on_track | due_today | missed | paused; lastDays: { date: yyyy-MM-dd; outcome: done | missed | open | off | paused }[14] }",
+      "screens": [
+        "/?view=habits"
+      ],
+      "task": "Build GET /api/habits returning Habit[] { id: string; name: string; scheduledDays: (0-6, 0 = Monday)[]; currentStreak: integer; status: on_track | due_today | missed | paused; lastDays: { date: yyyy-MM-dd; outcome: done | missed | open | off | paused }[14] }"
+    }
+  ]
 }

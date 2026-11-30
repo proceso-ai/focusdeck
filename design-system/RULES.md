@@ -20,7 +20,7 @@ Rules the code cannot express. Read before building a screen. One line each; no 
 ## Status and colour
 
 - Reuse the palette in `src/styles/index.css` and the values in `src/components/ui/tokens.css`; a new token goes in `tokens.css`.
-- Green is the main action and the selected state, amber is the focus timer and edit mode, blue is events and work in progress, red is overdue and delete.
+- Green is the main action and the selected state, amber is the focus timer, edit mode and a missed habit, blue is events and work in progress, red is overdue and delete.
 - Text on amber is dark (`var(--on-focus)`), never white.
 - An overdue date is red; in task rows a date due today is dark amber and later dates are muted.
 - A project's colour shows as a dot, a tint or a selected border; text on a tint is a darkened shade of that colour.

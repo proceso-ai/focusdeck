@@ -17,6 +17,12 @@ function applyLocale(locale: Locale) {
 const initialLocale = detectLocale()
 applyLocale(initialLocale)
 
+/** A link ending in ?view=habits opens straight on that page. */
+function initialViewMode(): ViewMode {
+  const search = typeof window === 'undefined' ? '' : window.location?.search
+  return new URLSearchParams(search).get('view') === 'habits' ? 'habits' : 'tasks'
+}
+
 interface UIStore extends LayoutState {
   locale: Locale
   soundEnabled: boolean
@@ -42,7 +48,7 @@ export const useUIStore = create(
   persist<UIStore>(
     (set) => ({
       showWeekend: true,
-      viewMode: 'tasks',
+      viewMode: initialViewMode(),
       locale: initialLocale,
       dayStartHour: 7,
       dayEndHour: 24,
