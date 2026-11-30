@@ -16,8 +16,7 @@ export function HabitsPage() {
   const todayKey = useCalendarDayKey()
   // The day is part of the key, so the 14 days move on at midnight.
   const { data: habits, isPending, isError, refetch } = useQuery({ queryKey: ['habits', todayKey], queryFn: fetchHabits })
-  // The first one listed is what the page shows when the link names no option.
-  const variant = useVariant('variant-habit-open-c', 'variant-habit-open-a', 'variant-habit-open-b')
+  const variant = useVariant('variant-habit-open-a', 'variant-habit-open-b', 'variant-habit-open-c')
 
   return (
     <div className="workspace view-habits">
