@@ -9,13 +9,13 @@ import { HabitTable } from './HabitTable'
 import { scheduleLabel } from './labels'
 import { useOverlayFocus } from './useOverlayFocus'
 
-export function OpenInDrawer({ habits, variant }: { habits: Habit[]; variant: string }) {
+export function OpenInDrawer({ habits }: { habits: Habit[] }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const close = useCallback(() => setOpenId(null), [])
   const open = habits.find((habit) => habit.id === openId)
 
   return (
-    <div data-variant={variant}>
+    <div>
       <HabitListCard>
         <HabitTable habits={habits} openId={openId} onSelect={setOpenId} />
       </HabitListCard>

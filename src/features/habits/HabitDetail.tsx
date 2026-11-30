@@ -9,7 +9,7 @@ import { OUTCOME_LABEL_KEYS, STATUS_META, streakLabel } from './labels'
 const OUTCOME_ICONS = { done: Check, missed: X, open: Circle, off: Minus, paused: Pause }
 const OUTCOMES: HabitDay['outcome'][] = ['done', 'missed', 'open', 'off', 'paused']
 
-/** What an opened habit shows, whatever it opens in. */
+/** What an opened habit shows. */
 export function HabitDetailBody({ habit }: { habit: Habit }) {
   const { t, dateLocale } = useI18n()
   const status = STATUS_META[habit.status]
