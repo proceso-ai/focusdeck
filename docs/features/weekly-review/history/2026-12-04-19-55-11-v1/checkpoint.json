@@ -1,0 +1,17 @@
+{
+  "label": "v1",
+  "date": "2026-12-04T19:55:11.939Z",
+  "tag": "checkpoint/weekly-review/2026-12-04-19-55-11-v1",
+  "screens": [
+    {
+      "path": "/",
+      "click": "button.header-tab[data-view=review]",
+      "file": "1-home-open.png"
+    },
+    {
+      "path": "/?state=empty",
+      "click": "button.header-tab[data-view=review]",
+      "file": "2-state-empty-open.png"
+    }
+  ]
+}

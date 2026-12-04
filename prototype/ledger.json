@@ -1,4 +1,17 @@
 {
   "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
-  "fakes": []
+  "fakes": [
+    {
+      "feature": "weekly-review",
+      "kind": "stand-in",
+      "file": "prototype/fakes/weekly-review/weekly-review.ts",
+      "standsInFor": "GET /api/reviews/weekly",
+      "why": "There is no weekly review endpoint, and tasks do not record when they were completed.",
+      "contract": "WeeklyReview { weekStart: number; weekEnd: number; finishedTasks: { id, title, completedAt }[]; focusSeconds: integer }",
+      "screens": [
+        "review"
+      ],
+      "task": "Build GET /api/reviews/weekly returning WeeklyReview { weekStart: number; weekEnd: number; finishedTasks: { id, title, completedAt }[]; focusSeconds: integer }"
+    }
+  ]
 }

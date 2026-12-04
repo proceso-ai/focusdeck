@@ -381,6 +381,22 @@ export const zh = {
   'seed.event.e2': '算法课',
   'seed.event.e3': '健身',
   'seed.event.e4': '周一晚运动',
+
+  // ── 周回顾 ────────────────────────────────────────────
+  'nav.review': '周回顾',
+  'review.tasks.title': '完成的任务',
+  'review.tasks.subtitle': '{start} 至 {end} 完成的任务',
+  'review.tasks.countOne': '上周完成了 1 项任务',
+  'review.tasks.countMany': '上周完成了 {count} 项任务',
+  'review.tasks.empty': '上周没有完成任务。在待办里完成一项，就会出现在这里。',
+  'review.focus.title': '专注时长',
+  'review.focus.subtitle': '{start} 至 {end} 的番茄专注',
+  'review.focus.caption': '上周专注总时长',
+  'review.focus.empty': '上周没有专注记录。开始一个番茄钟，就会计入这里。',
+  'review.loading': '正在载入上周的回顾…',
+  'review.error.title': '上周的回顾没能载入',
+  'review.error.hint': '检查网络后再试一次。',
+  'review.error.retry': '重试',
 } as const
 
 export type MessageKey = keyof typeof zh

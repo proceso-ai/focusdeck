@@ -1,4 +1,18 @@
+import { z } from 'zod'
+
 export type Priority = 'p1' | 'p2' | 'p3' | 'p4'
+
+/**
+ * Proposed contract (weekly-review, faked): GET /api/reviews/weekly?week=last
+ * One week, Monday 00:00 to Sunday 23:59 local time (open question: end on Friday or Sunday).
+ */
+export const WeeklyReviewSchema = z.object({
+  weekStart: z.number(),
+  weekEnd: z.number(),
+  finishedTasks: z.array(z.object({ id: z.string(), title: z.string(), completedAt: z.number() })),
+  focusSeconds: z.number().int().nonnegative(),
+})
+export type WeeklyReview = z.infer<typeof WeeklyReviewSchema>
 
 export interface SyncMeta {
   createdAt: number
@@ -98,7 +112,7 @@ export interface LayoutState {
   dayEndHour: number
 }
 
-export type ViewMode = 'overview' | 'tasks' | 'schedule' | 'timer'
+export type ViewMode = 'overview' | 'tasks' | 'schedule' | 'timer' | 'review'
 
 export type PomodoroTheme = {
   focus: string

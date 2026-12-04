@@ -379,4 +379,20 @@ export const en: Record<MessageKey, string> = {
   'seed.event.e2': 'Algorithms class',
   'seed.event.e3': 'Gym',
   'seed.event.e4': 'Monday evening workout',
+
+  // ── Weekly review ─────────────────────────────────────
+  'nav.review': 'Weekly review',
+  'review.tasks.title': 'Finished tasks',
+  'review.tasks.subtitle': 'Tasks completed {start} – {end}',
+  'review.tasks.countOne': 'You finished 1 task last week',
+  'review.tasks.countMany': 'You finished {count} tasks last week',
+  'review.tasks.empty': 'No tasks finished last week. Finish one in Tasks and it shows up here.',
+  'review.focus.title': 'Focus time',
+  'review.focus.subtitle': 'Timer sessions {start} – {end}',
+  'review.focus.caption': 'Total focus time last week',
+  'review.focus.empty': 'No focus time last week. Start a timer and it counts here.',
+  'review.loading': 'Loading last week’s review…',
+  'review.error.title': 'Couldn’t load last week’s review',
+  'review.error.hint': 'Check your connection, then try again.',
+  'review.error.retry': 'Try again',
 }
