@@ -1,4 +1,23 @@
+import { z } from 'zod'
+
 export type Priority = 'p1' | 'p2' | 'p3' | 'p4'
+
+/**
+ * Proposed contract for GET /api/streaks (focus streaks; not built yet).
+ * A day counts when the user finished at least one focus session in it, in their own time zone (`tz` query).
+ * The current streak stays alive until the end of today, so it counts up to yesterday until today's first session.
+ */
+export const StreakSummarySchema = z.object({
+  /** Days in a row, ending today or yesterday, with at least one finished focus session. */
+  currentStreak: z.number().int().min(0),
+  /** The longest run of such days ever. */
+  bestStreak: z.number().int().min(0),
+  /** Whether today already has a finished focus session. */
+  todayCounted: z.boolean(),
+  /** The last day with a finished focus session, as YYYY-MM-DD, or null when there is none. */
+  lastActiveDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+})
+export type StreakSummary = z.infer<typeof StreakSummarySchema>
 
 export interface SyncMeta {
   createdAt: number

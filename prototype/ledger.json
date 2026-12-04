@@ -1,4 +1,18 @@
 {
   "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
-  "fakes": []
+  "fakes": [
+    {
+      "feature": "focus-streaks",
+      "kind": "stand-in",
+      "file": "prototype/fakes/focus-streaks/streaks.ts",
+      "standsInFor": "GET /api/streaks",
+      "why": "Streaks have no table or API yet; the server should count days with at least one finished focus session in the user's time zone.",
+      "contract": "StreakSummary { currentStreak: integer; bestStreak: integer; todayCounted: boolean; lastActiveDate: YYYY-MM-DD | null }",
+      "screens": [
+        "/  (overview",
+        "streak card)"
+      ],
+      "task": "Build GET /api/streaks returning StreakSummary { currentStreak: integer; bestStreak: integer; todayCounted: boolean; lastActiveDate: YYYY-MM-DD | null }"
+    }
+  ]
 }

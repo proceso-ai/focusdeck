@@ -160,6 +160,22 @@ export const en: Record<MessageKey, string> = {
   'overview.timeline.detail.taskDue': 'Task due',
   'overview.timeline.detail.taskEstimate': '{count} pomodoro(s) planned',
 
+  'overview.streak.title': 'Focus streak',
+  'overview.streak.subtitle': 'Days in a row with a finished focus session',
+  'overview.streak.current': 'Current streak',
+  'overview.streak.best': 'Best streak',
+  'overview.streak.unit.one': 'day',
+  'overview.streak.unit.other': 'days',
+  'overview.streak.status.counted': 'Today counts. Nice work.',
+  'overview.streak.status.newBest': 'Today counts, and this is your best streak yet.',
+  'overview.streak.status.pending': 'Finish a focus session today to keep your streak going.',
+  'overview.streak.status.restart': 'Finish a focus session today to start a new streak.',
+  'overview.streak.empty.title': 'No streak yet',
+  'overview.streak.empty.hint': 'Finish a focus session today to start your first streak.',
+  'overview.streak.loading': 'Loading your streak…',
+  'overview.streak.error': "Couldn't load your streak.",
+  'overview.streak.retry': 'Try again',
+
   // ── Tasks ─────────────────────────────────────────────
   'tasks.title': 'Tasks',
   'tasks.progress.empty': 'No tasks yet',

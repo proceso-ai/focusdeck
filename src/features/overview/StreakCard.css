@@ -1,0 +1,82 @@
+/* Focus streak card (overview side rail) */
+
+.streak-card__numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  margin: 0;
+}
+
+.streak-card__stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.streak-card__stat + .streak-card__stat {
+  padding-left: var(--space-16);
+  border-left: var(--border-width) solid var(--border);
+}
+
+.streak-card__stat dt {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.streak-card__stat dd {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.streak-card__value {
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: var(--font-stat);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.streak-card__stat--current .streak-card__value {
+  color: var(--focus-dark);
+}
+
+.streak-card__unit {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.streak-card__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-16) 0 0;
+  padding-top: var(--space-12);
+  border-top: var(--border-width) dashed var(--divider-dashed);
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.streak-card__status svg {
+  flex-shrink: 0;
+}
+
+.streak-card__status.is-counted svg {
+  color: var(--focus);
+}
+
+.streak-card__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.streak-card__error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}

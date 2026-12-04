@@ -1,0 +1,27 @@
+{
+  "label": "v1",
+  "date": "2026-12-04T13:43:21.913Z",
+  "tag": "checkpoint/focus-streaks/2026-12-04-13-43-21-v1",
+  "screens": [
+    {
+      "path": "/",
+      "click": ".header-tab[data-view=overview]",
+      "file": "1-home-open.png"
+    },
+    {
+      "path": "/?streak=pending",
+      "click": ".header-tab[data-view=overview]",
+      "file": "2-streak-pending-open.png"
+    },
+    {
+      "path": "/?streak=empty",
+      "click": ".header-tab[data-view=overview]",
+      "file": "3-streak-empty-open.png"
+    },
+    {
+      "path": "/?streak=error",
+      "click": ".header-tab[data-view=overview]",
+      "file": "4-streak-error-open.png"
+    }
+  ]
+}

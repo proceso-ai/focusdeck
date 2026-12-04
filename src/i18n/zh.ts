@@ -162,6 +162,22 @@ export const zh = {
   'overview.timeline.detail.taskDue': '待办到期',
   'overview.timeline.detail.taskEstimate': '预计 {count} 个番茄',
 
+  'overview.streak.title': '专注连续天数',
+  'overview.streak.subtitle': '每天至少完成一轮专注',
+  'overview.streak.current': '当前连续',
+  'overview.streak.best': '最长纪录',
+  'overview.streak.unit.one': '天',
+  'overview.streak.unit.other': '天',
+  'overview.streak.status.counted': '今天已计入，做得好。',
+  'overview.streak.status.newBest': '今天已计入，这是你目前最长的连续纪录。',
+  'overview.streak.status.pending': '今天完成一轮专注，就能延续连续天数。',
+  'overview.streak.status.restart': '今天完成一轮专注，开始新的连续纪录。',
+  'overview.streak.empty.title': '还没有连续纪录',
+  'overview.streak.empty.hint': '今天完成一轮专注，开启第一段连续纪录。',
+  'overview.streak.loading': '正在加载连续天数…',
+  'overview.streak.error': '连续天数加载失败。',
+  'overview.streak.retry': '重试',
+
   // ── 待办页 ────────────────────────────────────────────
   'tasks.title': '待办事项',
   'tasks.progress.empty': '还没有任务',

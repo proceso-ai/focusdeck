@@ -23,6 +23,7 @@ import { TodayProgress } from '../overview/TodayProgress'
 import { TodayTimeline } from '../overview/TodayTimeline'
 import { UpcomingList } from '../overview/UpcomingList'
 import { FocusLeaderboard } from '../overview/FocusLeaderboard'
+import { StreakCard } from '../overview/StreakCard'
 import { useOverviewStats } from '../overview/useOverviewStats'
 import { useAppStore } from '../../stores/appStore'
 import { useUIStore } from '../../stores/uiStore'
@@ -103,6 +104,7 @@ function OverviewWorkspace() {
         <FocusLeaderboard tasks={stats.focusTop} onGoTimer={() => setViewMode('timer')} />
       </div>
       <aside className="overview-side">
+        <StreakCard onStartFocus={() => setViewMode('timer')} />
         <TodayProgress
           completed={stats.completedCount}
           active={stats.activeCount}
