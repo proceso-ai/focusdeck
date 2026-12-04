@@ -1,0 +1,54 @@
+name: protolane
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  design-system:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/protolane/checks.mjs design-system
+
+  quarantine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/protolane/checks.mjs quarantine
+
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/protolane/checks.mjs ledger
+
+  production-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: sh scripts/protolane/check-prod-bundle.sh
+      - name: the bundle check fails on a prototype build
+        run: |
+          status=0
+          PROTOTYPE=on sh scripts/protolane/check-prod-bundle.sh || status=$?
+          test "$status" -eq 1

@@ -34,6 +34,14 @@ People who use focusdeck every day lose motivation because nothing shows them th
 - The demand is for visible consistency, not rewards: the notes rule rewards out, so the counter itself has to carry the motivation.
 - Daily users are the audience, so the streak should be visible at a glance on the overview page, without extra clicks.
 
+## User stories
+
+- As a daily focusdeck user, I want to see how many days in a row I have finished a focus session so that I stay motivated to keep going.
+- As a daily focusdeck user, I want to see my best streak so that I have a record to beat.
+- As a user who has not focused yet today, I want to be told my streak is still alive and what keeps it going so that I don't lose it by accident.
+- As a user whose streak broke, I want a clear way to start a new one so that one missed day doesn't make me give up.
+- As a new user with no sessions, I want to be told how a streak starts so that the card makes sense from day one.
+
 ## Sources
 
 - Designer's notes for focus streaks, pasted into the session on 2026-12-04.
