@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 export type Priority = 'p1' | 'p2' | 'p3' | 'p4'
 
 export interface SyncMeta {
@@ -98,7 +100,27 @@ export interface LayoutState {
   dayEndHour: number
 }
 
-export type ViewMode = 'overview' | 'tasks' | 'schedule' | 'timer'
+export type ViewMode = 'overview' | 'tasks' | 'schedule' | 'timer' | 'review'
+
+/**
+ * Proposed contract (weekly review): one week's finished tasks and focus time.
+ * GET /api/weekly-review?weekStart=yyyy-MM-dd (the Monday that starts the week).
+ * Needs a completion time on tasks and dated focus sessions, which the app does not store yet.
+ */
+export const WeeklyReviewSchema = z.object({
+  weekStart: z.string(),
+  weekEnd: z.string(),
+  finishedTasks: z.array(z.object({
+    id: z.string(),
+    title: z.string(),
+    projectId: z.string(),
+    completedAt: z.number(),
+  })),
+  focusSeconds: z.number().int().nonnegative(),
+  focusSessionCount: z.number().int().nonnegative(),
+})
+
+export type WeeklyReview = z.infer<typeof WeeklyReviewSchema>
 
 export type PomodoroTheme = {
   focus: string

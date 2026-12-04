@@ -17,6 +17,24 @@ export const en: Record<MessageKey, string> = {
   'duration.hours': '{hours} h',
   'duration.hoursMinutes': '{hours} h {minutes} m',
 
+  // ── Weekly review ─────────────────────────────────────
+  'review.title': 'Weekly review',
+  'review.range': 'Last week · {start} – {end}',
+  'review.loading': 'Loading last week…',
+  'review.error.title': 'Last week’s review didn’t load',
+  'review.error.hint': 'Check your connection, then try again.',
+  'review.error.retry': 'Try again',
+  'review.tasks.title': 'Tasks finished',
+  'review.tasks.subtitle': 'Everything you completed last week',
+  'review.tasks.totalOne': '1 task finished',
+  'review.tasks.totalMany': '{count} tasks finished',
+  'review.tasks.empty': 'No tasks finished last week',
+  'review.tasks.emptyHint': 'Tasks you finish this week will show up in next week’s review.',
+  'review.focus.title': 'Focus time',
+  'review.focus.sessionsOne': 'Across 1 focus session',
+  'review.focus.sessionsMany': 'Across {count} focus sessions',
+  'review.focus.empty': 'No focus sessions last week',
+
   // ── Language ──────────────────────────────────────────
   'settings.language': 'Language',
   'settings.language.switchTo': 'Switch to {name}',
@@ -26,6 +44,7 @@ export const en: Record<MessageKey, string> = {
   'nav.schedule': 'Schedule',
   'nav.timer': 'Timer',
   'nav.overview': 'Overview',
+  'nav.review': 'Review',
   'nav.section.workspace': 'Workspace',
   'nav.promo.title': 'One thing at a time',
   'nav.promo.body': 'Live in Tasks and Schedule; check Overview only when you need the bird\u2019s-eye view.',

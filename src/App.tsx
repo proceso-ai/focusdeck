@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Calendar, Clock, Flame, LayoutDashboard, ListTodo, Menu, X } from 'lucide-react'
+import { Calendar, CalendarCheck, Clock, Flame, LayoutDashboard, ListTodo, Menu, X } from 'lucide-react'
 import { useUIStore } from './stores/uiStore'
 import { useTimerStore, useTimerRemaining } from './stores/timerStore'
 import { useAppStore } from './stores/appStore'
@@ -26,6 +26,7 @@ const NAV_ITEMS = [
   { id: 'schedule' as const, labelKey: 'nav.schedule' as MessageKey, icon: Calendar },
   { id: 'timer' as const, labelKey: 'nav.timer' as MessageKey, icon: Clock },
   { id: 'overview' as const, labelKey: 'nav.overview' as MessageKey, icon: LayoutDashboard },
+  { id: 'review' as const, labelKey: 'nav.review' as MessageKey, icon: CalendarCheck },
 ]
 
 function HeaderClock() {

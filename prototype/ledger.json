@@ -1,4 +1,17 @@
 {
   "generated": "by scripts/protolane/ledger.mjs from the fake headers; never edit by hand",
-  "fakes": []
+  "fakes": [
+    {
+      "feature": "weekly-review",
+      "kind": "stand-in",
+      "file": "prototype/fakes/weekly-review/weekly-review.ts",
+      "standsInFor": "GET /api/weekly-review",
+      "why": "Tasks keep no completion time and focus time has no dates, so there is no per-week summary yet.",
+      "contract": "WeeklyReview { weekStart: date; weekEnd: date; finishedTasks: { id, title, projectId, completedAt }[]; focusSeconds: integer; focusSessionCount: integer }",
+      "screens": [
+        "review"
+      ],
+      "task": "Build GET /api/weekly-review returning WeeklyReview { weekStart: date; weekEnd: date; finishedTasks: { id, title, projectId, completedAt }[]; focusSeconds: integer; focusSessionCount: integer }"
+    }
+  ]
 }

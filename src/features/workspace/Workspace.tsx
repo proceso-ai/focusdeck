@@ -24,6 +24,7 @@ import { TodayTimeline } from '../overview/TodayTimeline'
 import { UpcomingList } from '../overview/UpcomingList'
 import { FocusLeaderboard } from '../overview/FocusLeaderboard'
 import { useOverviewStats } from '../overview/useOverviewStats'
+import { ReviewWorkspace } from '../review/ReviewWorkspace'
 import { useAppStore } from '../../stores/appStore'
 import { useUIStore } from '../../stores/uiStore'
 import { useI18n } from '../../i18n'
@@ -35,6 +36,7 @@ export function Workspace() {
   const viewMode = useUIStore((s) => s.viewMode)
   if (viewMode === 'timer') return <TimerWorkspace />
   if (viewMode === 'overview') return <OverviewWorkspace />
+  if (viewMode === 'review') return <ReviewWorkspace />
   return <BoardWorkspace viewMode={viewMode} />
 }
 

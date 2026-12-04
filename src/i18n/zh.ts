@@ -19,6 +19,24 @@ export const zh = {
   'duration.hours': '{hours} 小时',
   'duration.hoursMinutes': '{hours} 小时 {minutes} 分',
 
+  // ── 每周回顾 ──────────────────────────────────────────
+  'review.title': '每周回顾',
+  'review.range': '上周 · {start} – {end}',
+  'review.loading': '正在读取上周的数据…',
+  'review.error.title': '上周的回顾没能加载',
+  'review.error.hint': '检查一下网络，然后再试一次。',
+  'review.error.retry': '再试一次',
+  'review.tasks.title': '完成的任务',
+  'review.tasks.subtitle': '上周完成的全部任务',
+  'review.tasks.totalOne': '完成了 1 项任务',
+  'review.tasks.totalMany': '完成了 {count} 项任务',
+  'review.tasks.empty': '上周没有完成的任务',
+  'review.tasks.emptyHint': '这周完成的任务会出现在下周的回顾里。',
+  'review.focus.title': '专注时长',
+  'review.focus.sessionsOne': '共 1 次专注',
+  'review.focus.sessionsMany': '共 {count} 次专注',
+  'review.focus.empty': '上周没有专注记录',
+
   // ── 语言切换 ──────────────────────────────────────────
   'settings.language': '语言',
   'settings.language.switchTo': '切换到 {name}',
@@ -28,6 +46,7 @@ export const zh = {
   'nav.schedule': '日程',
   'nav.timer': '番茄',
   'nav.overview': '概览',
+  'nav.review': '回顾',
   'nav.section.workspace': '工作台',
   'nav.promo.title': '一次只推进一件事',
   'nav.promo.body': '日常看待办和日程，概览只在需要时看一眼。',

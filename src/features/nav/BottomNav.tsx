@@ -1,4 +1,4 @@
-import { Calendar, Clock, LayoutDashboard, ListTodo } from 'lucide-react'
+import { Calendar, CalendarCheck, Clock, LayoutDashboard, ListTodo } from 'lucide-react'
 import { useUIStore } from '../../stores/uiStore'
 import { useI18n, type MessageKey } from '../../i18n'
 import '../sync/sync.css'
@@ -8,6 +8,7 @@ const ITEMS = [
   { id: 'schedule' as const, labelKey: 'nav.schedule' as MessageKey, icon: Calendar },
   { id: 'timer' as const, labelKey: 'nav.timer' as MessageKey, icon: Clock },
   { id: 'overview' as const, labelKey: 'nav.overview' as MessageKey, icon: LayoutDashboard },
+  { id: 'review' as const, labelKey: 'nav.review' as MessageKey, icon: CalendarCheck },
 ]
 
 export function BottomNav() {

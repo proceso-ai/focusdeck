@@ -1,0 +1,97 @@
+/* Weekly review: a title row, then finished tasks (main column) and focus time (rail).
+   The two cards wrap into one column on their own when the rail no longer fits. */
+
+.workspace.view-review {
+  display: flex;
+  align-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  overflow: auto;
+}
+
+.review-header,
+.review-wide {
+  flex: 1 1 100%;
+}
+
+.review-title {
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: var(--font-card-title);
+  font-weight: 700;
+}
+
+.review-range {
+  margin: var(--space-6) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+}
+
+.review-tasks {
+  min-width: 0;
+  flex: 999 1 var(--size-copy);
+}
+
+.review-focus {
+  min-width: 0;
+  flex: 1 1 var(--size-rail);
+}
+
+.review-count {
+  margin: 0 0 var(--space-12);
+  color: var(--text-main);
+  font-size: var(--font-body-lg);
+  font-weight: 600;
+}
+
+.review-task-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  list-style: none;
+}
+
+.review-task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-10) 0;
+  border-top: var(--border-width) solid var(--color-neutral-soft);
+}
+
+.review-task:first-child {
+  border-top: 0;
+}
+
+.review-task-dot {
+  width: var(--size-dot);
+  height: var(--size-dot);
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--text-dim);
+}
+
+.review-task-title {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--text-main);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-task-day {
+  flex: none;
+  color: var(--text-muted);
+  font-size: var(--font-caption);
+}
+
+.review-error {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--space-12);
+}
