@@ -1,0 +1,69 @@
+.ui-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  font-weight: 700;
+}
+
+.ui-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.ui-field__box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: var(--height-field);
+  padding: 0 var(--space-10);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.ui-field__box:focus-within {
+  border-color: var(--text-main);
+  background: var(--surface-1);
+}
+
+.ui-field__leading {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.ui-field__box input,
+.ui-field__box select {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 500;
+}
+
+.ui-field__box input:focus-visible,
+.ui-field__box select:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: var(--focus-ring-width);
+}
+
+.ui-field__suffix {
+  color: var(--text-dim);
+  font-size: var(--font-sm);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.ui-field--lg .ui-field__box {
+  height: var(--height-field-lg);
+  padding: 0 var(--space-12);
+}
+
+.ui-field--lg .ui-field__box input {
+  font-size: var(--font-md);
+  font-weight: 600;
+}

@@ -1,0 +1,63 @@
+{
+  "kit": "0.6.0",
+  "repo": "proceso-ai/focusdeck",
+  "app": ".",
+  "run": "pnpm",
+  "devCommand": [
+    "pnpm",
+    "dev",
+    "--open"
+  ],
+  "build": {
+    "command": "npx vite build --outDir dist --emptyOutDir --logLevel warn",
+    "output": [
+      "dist"
+    ]
+  },
+  "checks": [
+    "pnpm lint"
+  ],
+  "components": "src/components/ui",
+  "componentImport": "src/components/ui",
+  "componentIndex": "src/components/ui/index.ts",
+  "tokens": "src/components/ui/tokens.css",
+  "tokenExamples": {
+    "colour": "var(--color-neutral-soft)",
+    "size": "var(--space-8)"
+  },
+  "contract": "src/types.ts",
+  "client": "src/lib",
+  "screens": "src/features",
+  "prototype": "prototype",
+  "features": "docs/features",
+  "variantHook": "src/lib/variant.ts",
+  "designScope": "^(src|prototype)/.+\\.(tsx?|jsx?|css|html)$",
+  "productCode": "^(src|server)/.+\\.(tsx?|jsx?|mjs)$",
+  "env": ".env",
+  "signIn": "none",
+  "preview": {
+    "source": "deployment",
+    "match": "Preview",
+    "host": "Vercel"
+  },
+  "ownServiceWorker": false,
+  "owner": "jmdelpinob",
+  "protected": [
+    "/prototype/ledger-exceptions.json",
+    "/design-system/baseline.json",
+    "/.github/",
+    "/.claude/settings.json",
+    "/protolane.config.json",
+    "/scripts/protolane/",
+    "/server/",
+    "/src/stores/authStore.ts",
+    "/src/lib/api.ts",
+    "/src/lib/sync.ts",
+    "/src/lib/syncMeta.ts",
+    "/src/lib/merge.ts",
+    "/src/lib/persistMigrate.ts",
+    "/deploy/",
+    "/Dockerfile",
+    "/docker-compose.yml"
+  ]
+}
