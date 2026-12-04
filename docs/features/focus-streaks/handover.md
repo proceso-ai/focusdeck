@@ -4,7 +4,7 @@ Branch `design/focus-streaks` · brief: [brief.md](brief.md)
 
 ## Summary
 
-A "Focus streak" card at the top of the overview page's right-hand column shows the user's current streak (days in a row with at least one finished focus session) and their best streak. A short line under the numbers changes with the day: today already counts, today is still to do, the streak broke, or this is a new best. The card also has loading, error (with "Try again"), and new-user states, plus a "Start focusing" button that opens the timer. All wording exists in English and Chinese.
+A "Focus streak" card at the top of the overview page's right-hand column shows the user's current streak (days in a row with at least one finished focus session) and their best streak. A short line under the numbers changes with the day: today already counts, today is still to do, the streak broke, or this is a new best. The card also has loading, error (with "Try again"), and new-user states, plus a "Start focusing" button that opens the timer. All wording exists in English and Chinese. To see it, open the app and pick the Overview tab; add `?streak=pending`, `broken`, `new-best`, `empty`, `loading` or `error` to the address to see each state.
 
 State: the design is finished and checkpointed (v1). The numbers come from a stand-in for a new endpoint, `GET /api/streaks`, which does not exist yet; engineering needs to build it to the proposed contract.
 
@@ -49,7 +49,7 @@ On this branch's preview (or the app run locally), sign in and open `/?streak=er
 
 From `prototype/ledger.json`; the `ledger` check stays red until each is done (the harden skill walks them).
 
-- [ ] Build GET /api/streaks returning StreakSummary { currentStreak: integer; bestStreak: integer; todayCounted: boolean; lastActiveDate: YYYY-MM-DD | null }. Replaces the stand-in `prototype/fakes/focus-streaks/streaks.ts`, used by `/  (overview`, `streak card)`. Streaks have no table or API yet; the server should count days with at least one finished focus session in the user's time zone.
+- [ ] Build GET /api/streaks returning StreakSummary { currentStreak: integer; bestStreak: integer; todayCounted: boolean; lastActiveDate: YYYY-MM-DD | null }. Replaces the stand-in `prototype/fakes/focus-streaks/streaks.ts`, used by `/`. Streaks have no table or API yet; the server should count days with at least one finished focus session in the user's time zone.
 
 ## Proposed contracts
 

@@ -4,7 +4,7 @@
  * @for GET /api/streaks
  * @why Streaks have no table or API yet; the server should count days with at least one finished focus session in the user's time zone.
  * @contract StreakSummary { currentStreak: integer; bestStreak: integer; todayCounted: boolean; lastActiveDate: YYYY-MM-DD | null }
- * @screens /  (overview, streak card)
+ * @screens /
  */
 import { delay } from 'msw'
 import { standIn } from '../../fake'
