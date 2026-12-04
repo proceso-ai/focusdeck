@@ -1,0 +1,90 @@
+.ui-segmented {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  background: var(--surface-2);
+}
+
+.ui-segmented__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.ui-segmented--tabs {
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.ui-segmented--tabs .ui-segmented__item {
+  gap: var(--space-6);
+  min-height: var(--height-tab);
+  padding: 0 var(--space-14);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-md);
+}
+
+.ui-segmented--tabs .ui-segmented__item:hover {
+  color: var(--text-main);
+  background: var(--surface-1);
+}
+
+.ui-segmented--tabs .ui-segmented__item--active,
+.ui-segmented--tabs .ui-segmented__item--active:hover {
+  color: var(--accent-dark);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-segmented--toggle {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.ui-segmented--toggle .ui-segmented__item {
+  min-width: var(--height-control);
+  height: var(--height-chip-lg);
+  padding: 0 var(--space-10);
+  border-radius: var(--radius-xs);
+  font-size: var(--font-caption);
+}
+
+.ui-segmented--toggle .ui-segmented__item--active {
+  color: var(--text-main);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
+}
+
+.ui-segmented--compact {
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.ui-segmented--compact .ui-segmented__item {
+  min-width: var(--height-control-compact);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-xs);
+  font-size: var(--font-xs);
+  line-height: 1.4;
+}
+
+.ui-segmented--compact .ui-segmented__item:hover {
+  color: var(--text-main);
+  background: var(--surface-hover);
+}
+
+.ui-segmented--compact .ui-segmented__item--active,
+.ui-segmented--compact .ui-segmented__item--active:hover {
+  color: var(--accent-dark);
+  background: var(--accent-dim);
+}
+
+.ui-segmented__item:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: var(--focus-ring-width);
+}
