@@ -1,12 +1,23 @@
 import { Flame } from 'lucide-react'
 import { Button, Card, CardContent, CardHeader, EmptyState } from '../../components/ui'
-import { useI18n } from '../../i18n'
+import { useI18n, type MessageKey } from '../../i18n'
 import { useStreaks } from '../../lib/streaks'
 import type { StreakSummary } from '../../types'
 import './StreakCard.css'
 
 interface StreakCardProps {
   onStartFocus: () => void
+}
+
+function statusKey(summary: StreakSummary): MessageKey {
+  if (!summary.todayCounted) {
+    return summary.currentStreak > 0 ? 'overview.streak.status.pending' : 'overview.streak.status.restart'
+  }
+  return summary.currentStreak === summary.bestStreak ? 'overview.streak.status.newBest' : 'overview.streak.status.counted'
+}
+
+function unitKey(count: number): MessageKey {
+  return count === 1 ? 'overview.streak.unit.one' : 'overview.streak.unit.other'
 }
 
 export function StreakCard({ onStartFocus }: StreakCardProps) {
@@ -41,46 +52,30 @@ export function StreakCard({ onStartFocus }: StreakCardProps) {
             icon={<Flame size={24} aria-hidden />}
           />
         ) : (
-          <StreakNumbers summary={streaks.data} />
+          <>
+            <dl className="streak-card__numbers">
+              <div className="streak-card__stat streak-card__stat--current">
+                <dt>{t('overview.streak.current')}</dt>
+                <dd>
+                  <span className="streak-card__value tabular">{streaks.data.currentStreak}</span>
+                  <span className="streak-card__unit">{t(unitKey(streaks.data.currentStreak))}</span>
+                </dd>
+              </div>
+              <div className="streak-card__stat">
+                <dt>{t('overview.streak.best')}</dt>
+                <dd>
+                  <span className="streak-card__value tabular">{streaks.data.bestStreak}</span>
+                  <span className="streak-card__unit">{t(unitKey(streaks.data.bestStreak))}</span>
+                </dd>
+              </div>
+            </dl>
+            <p className={`streak-card__status${streaks.data.todayCounted ? ' is-counted' : ''}`}>
+              <Flame size={16} aria-hidden />
+              <span>{t(statusKey(streaks.data))}</span>
+            </p>
+          </>
         )}
       </CardContent>
     </Card>
-  )
-}
-
-function StreakNumbers({ summary }: { summary: StreakSummary }) {
-  const { t } = useI18n()
-  const unit = (count: number) => (count === 1 ? t('overview.streak.unit.one') : t('overview.streak.unit.other'))
-  const status = !summary.todayCounted
-    ? summary.currentStreak > 0
-      ? t('overview.streak.status.pending')
-      : t('overview.streak.status.restart')
-    : summary.currentStreak === summary.bestStreak
-      ? t('overview.streak.status.newBest')
-      : t('overview.streak.status.counted')
-
-  return (
-    <>
-      <dl className="streak-card__numbers">
-        <div className="streak-card__stat streak-card__stat--current">
-          <dt>{t('overview.streak.current')}</dt>
-          <dd>
-            <span className="streak-card__value tabular">{summary.currentStreak}</span>
-            <span className="streak-card__unit">{unit(summary.currentStreak)}</span>
-          </dd>
-        </div>
-        <div className="streak-card__stat">
-          <dt>{t('overview.streak.best')}</dt>
-          <dd>
-            <span className="streak-card__value tabular">{summary.bestStreak}</span>
-            <span className="streak-card__unit">{unit(summary.bestStreak)}</span>
-          </dd>
-        </div>
-      </dl>
-      <p className={`streak-card__status${summary.todayCounted ? ' is-counted' : ''}`}>
-        <Flame size={16} aria-hidden />
-        <span>{status}</span>
-      </p>
-    </>
   )
 }
