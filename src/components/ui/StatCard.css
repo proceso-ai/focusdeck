@@ -1,0 +1,90 @@
+.ui-stat-card {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-20) var(--space-20) var(--space-20) var(--space-24);
+}
+
+.ui-stat-card__copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ui-stat-card__total {
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: var(--font-stat);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ui-stat-card__title {
+  margin-top: var(--space-6);
+  color: var(--text-main);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  line-height: 1.571;
+}
+
+.ui-stat-card__caption {
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+}
+
+.ui-stat-card__icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  width: var(--size-icon-tile);
+  height: var(--size-icon-tile);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-tile);
+  color: var(--on-accent);
+}
+
+.ui-stat-card__decoration {
+  position: absolute;
+  top: var(--offset-decoration-top);
+  right: var(--offset-decoration-right);
+  z-index: 0;
+  width: var(--size-decoration);
+  height: var(--size-decoration);
+  border-radius: var(--radius-md);
+  opacity: 0.12;
+  transform: rotate(40deg);
+  pointer-events: none;
+}
+
+.ui-stat-card--primary .ui-stat-card__icon {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+}
+
+.ui-stat-card--primary .ui-stat-card__decoration {
+  background: linear-gradient(to right, var(--accent), transparent);
+}
+
+.ui-stat-card--info .ui-stat-card__icon {
+  background: linear-gradient(135deg, var(--info) 0%, var(--info-dark) 100%);
+}
+
+.ui-stat-card--info .ui-stat-card__decoration {
+  background: linear-gradient(to right, var(--info), transparent);
+}
+
+.ui-stat-card--warning .ui-stat-card__icon {
+  background: linear-gradient(135deg, var(--focus) 0%, var(--focus-dark) 100%);
+}
+
+.ui-stat-card--warning .ui-stat-card__decoration {
+  background: linear-gradient(to right, var(--focus), transparent);
+}
+
+.ui-stat-card--danger .ui-stat-card__icon {
+  background: linear-gradient(135deg, var(--danger) 0%, var(--danger-dark) 100%);
+}
+
+.ui-stat-card--danger .ui-stat-card__decoration {
+  background: linear-gradient(to right, var(--danger), transparent);
+}

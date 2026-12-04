@@ -1,0 +1,136 @@
+/*
+ * Library tokens: the values the screens still write by hand, named for their role.
+ * src/styles/index.css remains the home of the palette, radii and base type scale;
+ * where a value already has a token there, the name here points at it.
+ */
+:root {
+  /* Colour */
+  --color-white: #ffffff;
+  --color-black: #000;
+
+  /* Seed project colours (src/lib/data.ts) */
+  --color-project-work: #5fd4c7;
+  --color-project-study: #e8b05b;
+  --color-project-life: #69c58f;
+  --color-project-side: #9aa7f8;
+  --color-event-fallback: var(--accent);
+
+  /* Task priority (src/features/tasks/TaskPanel.tsx) */
+  --color-priority-p1: var(--danger);
+  --color-priority-p2: var(--focus);
+  --color-priority-p3: var(--success);
+  --color-priority-p4: var(--text-muted);
+
+  /* Neutral tints */
+  --color-weekend-tint: rgba(145, 158, 171, 0.045);
+  --color-today-tint: var(--surface-hover);
+  --color-weekend-today-tint: rgba(145, 158, 171, 0.1);
+  --color-neutral-soft: rgba(145, 158, 171, 0.16);
+  --color-grid-line-strong: rgba(145, 158, 171, 0.28);
+  --color-scrollbar-thumb: rgba(145, 158, 171, 0.4);
+  --color-now-halo: rgba(255, 86, 48, 0.16);
+
+  /* Scrims behind drawers and dialogs */
+  --color-scrim-drawer-light: rgba(22, 28, 36, 0.28);
+  --color-scrim-drawer: rgba(22, 28, 36, 0.48);
+  --color-scrim-dialog: rgba(28, 37, 46, 0.32);
+  --color-scrim-alert: rgba(28, 37, 46, 0.72);
+
+  /* Translucent white */
+  --color-veil-muted: rgba(255, 255, 255, 0.72);
+  --color-veil-action: rgba(255, 255, 255, 0.75);
+  --color-veil-header: rgba(255, 255, 255, 0.8);
+  --color-veil-bottom-nav: rgba(255, 255, 255, 0.92);
+
+  /* Navigation promo gradient stops */
+  --color-promo-start: rgba(0, 75, 80, 0.92);
+  --color-promo-middle: rgba(0, 120, 103, 0.88);
+  --color-promo-end: rgba(0, 167, 111, 0.86);
+
+  /* Spacing */
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: var(--gap-xs);
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: var(--gap-sm);
+  --space-9: 9px;
+  --space-10: 10px;
+  --space-11: 11px;
+  --space-12: var(--gap-md);
+  --space-14: 14px;
+  --space-16: var(--gap-lg);
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: var(--gap-xl);
+  --space-28: 28px;
+  --space-32: 32px;
+
+  /* Control heights */
+  --height-badge: 22px;
+  --height-chip-sm: 24px;
+  --height-chip: 26px;
+  --height-chip-lg: 30px;
+  --height-control-sm: 28px;
+  --height-control-compact: 32px;
+  --height-control: 36px;
+  --height-field: 42px;
+  --height-tab: 44px;
+  --height-field-lg: 46px;
+  --height-action-lg: 48px;
+  --height-input-xl: 54px;
+
+  /* Fixed sizes */
+  --size-dot: 8px;
+  --size-swatch: 26px;
+  --size-icon-tile: 40px;
+  --size-timeline-column: 52px;
+  --size-grid-gutter: 64px;
+  --size-grid-hour: 72px;
+  --size-header-mobile: var(--layout-header-mobile-height);
+  --size-row: 96px;
+  --size-decoration: 160px;
+  --size-chart: 180px;
+  --size-copy-narrow: 220px;
+  --size-empty: 240px;
+  --size-copy: 280px;
+  --size-rail: 320px;
+  --width-dialog: 520px;
+  --height-progress: 6px;
+  --height-progress-lg: 8px;
+
+  /* Corner decoration on stat cards */
+  --offset-decoration-top: -44px;
+  --offset-decoration-right: -104px;
+
+  /* Borders and focus */
+  --border-width: 1px;
+  --border-emphasis: 0.75px;
+  --focus-ring-width: 2px;
+
+  /* Radii */
+  --radius-track: 4px;
+  --radius-xs: 6px;
+  --radius-tile: 10px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-2xs: 11px;
+  --font-caption: 13px;
+  --font-body-lg: 15px;
+  --font-dialog-title: 17px;
+  --font-row-title: 19px;
+  --font-card-title: 22px;
+  --font-stat: 32px;
+
+  /* Letter spacing */
+  --tracking-snug: -0.01em;
+  --tracking-open: 0.02em;
+  --tracking-display: -0.04em;
+  --tracking-caps: 0.08em;
+
+  /* Layers */
+  --z-dialog: 1200;
+}

@@ -1,0 +1,47 @@
+.ui-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--height-control);
+  height: var(--height-control);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.ui-icon-button--sm {
+  width: var(--height-control-compact);
+  height: var(--height-control-compact);
+  border-radius: var(--radius-xs);
+}
+
+.ui-icon-button:hover {
+  color: var(--text-main);
+  background: var(--surface-hover);
+}
+
+.ui-icon-button--focus,
+.ui-icon-button--focus:hover {
+  color: var(--focus-darker);
+  background: var(--focus-dim);
+}
+
+.ui-icon-button--focus:hover {
+  background: var(--focus-soft);
+}
+
+.ui-icon-button--on-accent,
+.ui-icon-button--on-accent:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ui-icon-button--on-warning,
+.ui-icon-button--on-warning:hover {
+  color: var(--focus);
+  background: var(--focus-dim);
+}
+
+.ui-icon-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--accent);
+  outline-offset: var(--focus-ring-width);
+}

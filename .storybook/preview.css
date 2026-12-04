@@ -1,0 +1,6 @@
+/* The app locks page scrolling (src/styles/index.css); docs pages need it back. */
+html,
+body {
+  height: auto;
+  overflow: auto;
+}
